@@ -1,0 +1,201 @@
+fund_key,year,closing_nav,previous_year_closing_nav,annual_return_pct,scheme_name,fund_house,category,sub_category
+1,2022,62.9784,,,SBI Bluechip Fund - Regular Plan - Growth,SBI Mutual Fund,Equity,Large Cap
+1,2023,71.8209,62.9784,14.04052818109065,SBI Bluechip Fund - Regular Plan - Growth,SBI Mutual Fund,Equity,Large Cap
+1,2024,74.9535,71.8209,4.361683019845208,SBI Bluechip Fund - Regular Plan - Growth,SBI Mutual Fund,Equity,Large Cap
+1,2025,124.0939,74.9535,65.56118126571808,SBI Bluechip Fund - Regular Plan - Growth,SBI Mutual Fund,Equity,Large Cap
+1,2026,149.3216,124.0939,20.329524658343388,SBI Bluechip Fund - Regular Plan - Growth,SBI Mutual Fund,Equity,Large Cap
+2,2022,67.6301,,,SBI Bluechip Fund - Direct Plan - Growth,SBI Mutual Fund,Equity,Large Cap
+2,2023,99.8039,67.6301,47.57319595860423,SBI Bluechip Fund - Direct Plan - Growth,SBI Mutual Fund,Equity,Large Cap
+2,2024,116.4053,99.8039,16.634019311870585,SBI Bluechip Fund - Direct Plan - Growth,SBI Mutual Fund,Equity,Large Cap
+2,2025,132.2788,116.4053,13.636406589734307,SBI Bluechip Fund - Direct Plan - Growth,SBI Mutual Fund,Equity,Large Cap
+2,2026,137.7323,132.2788,4.122731684895853,SBI Bluechip Fund - Direct Plan - Growth,SBI Mutual Fund,Equity,Large Cap
+3,2022,130.5978,,,SBI Small Cap Fund - Regular Plan - Growth,SBI Mutual Fund,Equity,Small Cap
+3,2023,196.5642,130.5978,50.51111121320573,SBI Small Cap Fund - Regular Plan - Growth,SBI Mutual Fund,Equity,Small Cap
+3,2024,205.9189,196.5642,4.75910669389441,SBI Small Cap Fund - Regular Plan - Growth,SBI Mutual Fund,Equity,Small Cap
+3,2025,254.8098,205.9189,23.742793886330983,SBI Small Cap Fund - Regular Plan - Growth,SBI Mutual Fund,Equity,Small Cap
+3,2026,309.205,254.8098,21.347373609649225,SBI Small Cap Fund - Regular Plan - Growth,SBI Mutual Fund,Equity,Small Cap
+4,2022,153.5064,,,SBI Small Cap Fund - Direct Plan - Growth,SBI Mutual Fund,Equity,Small Cap
+4,2023,120.9509,153.5064,-21.20791054965787,SBI Small Cap Fund - Direct Plan - Growth,SBI Mutual Fund,Equity,Small Cap
+4,2024,103.5542,120.9509,-14.383274535369317,SBI Small Cap Fund - Direct Plan - Growth,SBI Mutual Fund,Equity,Small Cap
+4,2025,91.7827,103.5542,-11.367477127919479,SBI Small Cap Fund - Direct Plan - Growth,SBI Mutual Fund,Equity,Small Cap
+4,2026,105.4849,91.7827,14.928957199995185,SBI Small Cap Fund - Direct Plan - Growth,SBI Mutual Fund,Equity,Small Cap
+5,2022,44.1665,,,SBI Magnum Gilt Fund - Regular Plan - Growth,SBI Mutual Fund,Debt,Gilt
+5,2023,48.7398,44.1665,10.354680583700326,SBI Magnum Gilt Fund - Regular Plan - Growth,SBI Mutual Fund,Debt,Gilt
+5,2024,51.1847,48.7398,5.016229036639452,SBI Magnum Gilt Fund - Regular Plan - Growth,SBI Mutual Fund,Debt,Gilt
+5,2025,53.7582,51.1847,5.027869656362172,SBI Magnum Gilt Fund - Regular Plan - Growth,SBI Mutual Fund,Debt,Gilt
+5,2026,54.2038,53.7582,0.828896800860135,SBI Magnum Gilt Fund - Regular Plan - Growth,SBI Mutual Fund,Debt,Gilt
+6,2022,470.8654,,,HDFC Top 100 Fund - Regular Plan - Growth,HDFC Mutual Fund,Equity,Large Cap
+6,2023,597.2339,470.8654,26.837499633653252,HDFC Top 100 Fund - Regular Plan - Growth,HDFC Mutual Fund,Equity,Large Cap
+6,2024,593.6618,597.2339,-0.5981073746818444,HDFC Top 100 Fund - Regular Plan - Growth,HDFC Mutual Fund,Equity,Large Cap
+6,2025,626.0203,593.6618,5.450662313121724,HDFC Top 100 Fund - Regular Plan - Growth,HDFC Mutual Fund,Equity,Large Cap
+6,2026,583.6113,626.0203,-6.7743809585727455,HDFC Top 100 Fund - Regular Plan - Growth,HDFC Mutual Fund,Equity,Large Cap
+7,2022,635.4862,,,HDFC Top 100 Fund - Direct Plan - Growth,HDFC Mutual Fund,Equity,Large Cap
+7,2023,843.8509,635.4862,32.78823363906249,HDFC Top 100 Fund - Direct Plan - Growth,HDFC Mutual Fund,Equity,Large Cap
+7,2024,728.4784,843.8509,-13.672142792050124,HDFC Top 100 Fund - Direct Plan - Growth,HDFC Mutual Fund,Equity,Large Cap
+7,2025,1012.0774,728.4784,38.930323809189126,HDFC Top 100 Fund - Direct Plan - Growth,HDFC Mutual Fund,Equity,Large Cap
+7,2026,1204.9571,1012.0774,19.057801310453137,HDFC Top 100 Fund - Direct Plan - Growth,HDFC Mutual Fund,Equity,Large Cap
+8,2022,124.1375,,,HDFC Mid-Cap Opportunities Fund - Regular - Growth,HDFC Mutual Fund,Equity,Mid Cap
+8,2023,169.4494,124.1375,36.50137951867889,HDFC Mid-Cap Opportunities Fund - Regular - Growth,HDFC Mutual Fund,Equity,Mid Cap
+8,2024,245.1149,169.4494,44.65374324134521,HDFC Mid-Cap Opportunities Fund - Regular - Growth,HDFC Mutual Fund,Equity,Mid Cap
+8,2025,282.9881,245.1149,15.451202680865173,HDFC Mid-Cap Opportunities Fund - Regular - Growth,HDFC Mutual Fund,Equity,Mid Cap
+8,2026,342.0072,282.9881,20.85568262411035,HDFC Mid-Cap Opportunities Fund - Regular - Growth,HDFC Mutual Fund,Equity,Mid Cap
+9,2022,115.9894,,,HDFC Mid-Cap Opportunities Fund - Direct - Growth,HDFC Mutual Fund,Equity,Mid Cap
+9,2023,142.6731,115.9894,23.00529186287712,HDFC Mid-Cap Opportunities Fund - Direct - Growth,HDFC Mutual Fund,Equity,Mid Cap
+9,2024,155.0669,142.6731,8.686851270491779,HDFC Mid-Cap Opportunities Fund - Direct - Growth,HDFC Mutual Fund,Equity,Mid Cap
+9,2025,155.1654,155.0669,0.06352097062622963,HDFC Mid-Cap Opportunities Fund - Direct - Growth,HDFC Mutual Fund,Equity,Mid Cap
+9,2026,188.3619,155.1654,21.39426702086933,HDFC Mid-Cap Opportunities Fund - Direct - Growth,HDFC Mutual Fund,Equity,Mid Cap
+10,2022,27.5209,,,HDFC Short Term Debt Fund - Regular - Growth,HDFC Mutual Fund,Debt,Short Duration
+10,2023,28.387,27.5209,3.147062777743459,HDFC Short Term Debt Fund - Regular - Growth,HDFC Mutual Fund,Debt,Short Duration
+10,2024,29.6967,28.387,4.6137316377214965,HDFC Short Term Debt Fund - Regular - Growth,HDFC Mutual Fund,Debt,Short Duration
+10,2025,32.4736,29.6967,9.35087063545781,HDFC Short Term Debt Fund - Regular - Growth,HDFC Mutual Fund,Debt,Short Duration
+10,2026,31.8843,32.4736,-1.8147048679542754,HDFC Short Term Debt Fund - Regular - Growth,HDFC Mutual Fund,Debt,Short Duration
+11,2022,80.6134,,,ICICI Pru Bluechip Fund - Regular - Growth,ICICI Prudential MF,Equity,Large Cap
+11,2023,74.5845,80.6134,-7.47878144328361,ICICI Pru Bluechip Fund - Regular - Growth,ICICI Prudential MF,Equity,Large Cap
+11,2024,104.0969,74.5845,39.56907936635628,ICICI Pru Bluechip Fund - Regular - Growth,ICICI Prudential MF,Equity,Large Cap
+11,2025,111.2615,104.0969,6.882625707393775,ICICI Pru Bluechip Fund - Regular - Growth,ICICI Prudential MF,Equity,Large Cap
+11,2026,118.1496,111.2615,6.190910602499522,ICICI Pru Bluechip Fund - Regular - Growth,ICICI Prudential MF,Equity,Large Cap
+12,2022,66.6574,,,ICICI Pru Bluechip Fund - Direct - Growth,ICICI Prudential MF,Equity,Large Cap
+12,2023,88.8623,66.6574,33.311980365270784,ICICI Pru Bluechip Fund - Direct - Growth,ICICI Prudential MF,Equity,Large Cap
+12,2024,109.964,88.8623,23.746515676501723,ICICI Pru Bluechip Fund - Direct - Growth,ICICI Prudential MF,Equity,Large Cap
+12,2025,159.725,109.964,45.25208249972719,ICICI Pru Bluechip Fund - Direct - Growth,ICICI Prudential MF,Equity,Large Cap
+12,2026,151.1311,159.725,-5.380435122867421,ICICI Pru Bluechip Fund - Direct - Growth,ICICI Prudential MF,Equity,Large Cap
+13,2022,208.7604,,,ICICI Pru Midcap Fund - Regular - Growth,ICICI Prudential MF,Equity,Mid Cap
+13,2023,284.2978,208.7604,36.18377814949578,ICICI Pru Midcap Fund - Regular - Growth,ICICI Prudential MF,Equity,Mid Cap
+13,2024,296.8127,284.2978,4.402038988694246,ICICI Pru Midcap Fund - Regular - Growth,ICICI Prudential MF,Equity,Mid Cap
+13,2025,407.5011,296.8127,37.29233957980909,ICICI Pru Midcap Fund - Regular - Growth,ICICI Prudential MF,Equity,Mid Cap
+13,2026,473.764,407.5011,16.260790461669927,ICICI Pru Midcap Fund - Regular - Growth,ICICI Prudential MF,Equity,Mid Cap
+14,2022,233.2125,,,ICICI Pru Value Discovery Fund - Regular - Growth,ICICI Prudential MF,Equity,Value
+14,2023,268.769,233.2125,15.246395454789097,ICICI Pru Value Discovery Fund - Regular - Growth,ICICI Prudential MF,Equity,Value
+14,2024,251.715,268.769,-6.3452258258950955,ICICI Pru Value Discovery Fund - Regular - Growth,ICICI Prudential MF,Equity,Value
+14,2025,359.288,251.715,42.73603082851638,ICICI Pru Value Discovery Fund - Regular - Growth,ICICI Prudential MF,Equity,Value
+14,2026,404.4207,359.288,12.56170537284853,ICICI Pru Value Discovery Fund - Regular - Growth,ICICI Prudential MF,Equity,Value
+15,2022,305.5667,,,ICICI Pru Liquid Fund - Regular - Growth,ICICI Prudential MF,Debt,Liquid
+15,2023,327.5327,305.5667,7.1886105390410515,ICICI Pru Liquid Fund - Regular - Growth,ICICI Prudential MF,Debt,Liquid
+15,2024,351.1851,327.5327,7.2213858341472426,ICICI Pru Liquid Fund - Regular - Growth,ICICI Prudential MF,Debt,Liquid
+15,2025,376.398,351.1851,7.17937634597825,ICICI Pru Liquid Fund - Regular - Growth,ICICI Prudential MF,Debt,Liquid
+15,2026,388.5939,376.398,3.2401606809812966,ICICI Pru Liquid Fund - Regular - Growth,ICICI Prudential MF,Debt,Liquid
+16,2022,52.9559,,,Nippon India Large Cap Fund - Regular - Growth,Nippon India MF,Equity,Large Cap
+16,2023,80.4952,52.9559,52.00421482780955,Nippon India Large Cap Fund - Regular - Growth,Nippon India MF,Equity,Large Cap
+16,2024,78.4316,80.4952,-2.563631123346477,Nippon India Large Cap Fund - Regular - Growth,Nippon India MF,Equity,Large Cap
+16,2025,98.2037,78.4316,25.209354392872264,Nippon India Large Cap Fund - Regular - Growth,Nippon India MF,Equity,Large Cap
+16,2026,110.5554,98.2037,12.57763200368216,Nippon India Large Cap Fund - Regular - Growth,Nippon India MF,Equity,Large Cap
+17,2022,54.7699,,,Nippon India Large Cap Fund - Direct - Growth,Nippon India MF,Equity,Large Cap
+17,2023,55.9646,54.7699,2.181307616044581,Nippon India Large Cap Fund - Direct - Growth,Nippon India MF,Equity,Large Cap
+17,2024,57.8747,55.9646,3.413050392569583,Nippon India Large Cap Fund - Direct - Growth,Nippon India MF,Equity,Large Cap
+17,2025,81.4768,57.8747,40.781377700445965,Nippon India Large Cap Fund - Direct - Growth,Nippon India MF,Equity,Large Cap
+17,2026,91.601,81.4768,12.425868468079248,Nippon India Large Cap Fund - Direct - Growth,Nippon India MF,Equity,Large Cap
+18,2022,99.408,,,Nippon India Small Cap Fund - Regular - Growth,Nippon India MF,Equity,Small Cap
+18,2023,99.5927,99.408,0.18579993561884667,Nippon India Small Cap Fund - Regular - Growth,Nippon India MF,Equity,Small Cap
+18,2024,104.8308,99.5927,5.259522033241404,Nippon India Small Cap Fund - Regular - Growth,Nippon India MF,Equity,Small Cap
+18,2025,106.9633,104.8308,2.0342303979364873,Nippon India Small Cap Fund - Regular - Growth,Nippon India MF,Equity,Small Cap
+18,2026,134.6683,106.9633,25.901407305122405,Nippon India Small Cap Fund - Regular - Growth,Nippon India MF,Equity,Small Cap
+19,2022,168.7666,,,Nippon India ETF Nifty 50 BeES,Nippon India MF,Equity,Index/ETF
+19,2023,224.1141,168.7666,32.79529243345542,Nippon India ETF Nifty 50 BeES,Nippon India MF,Equity,Index/ETF
+19,2024,245.8807,224.1141,9.712284947711902,Nippon India ETF Nifty 50 BeES,Nippon India MF,Equity,Index/ETF
+19,2025,328.1052,245.8807,33.440810929853406,Nippon India ETF Nifty 50 BeES,Nippon India MF,Equity,Index/ETF
+19,2026,326.7508,328.1052,-0.41279443300502594,Nippon India ETF Nifty 50 BeES,Nippon India MF,Equity,Index/ETF
+20,2022,33.6722,,,Nippon India Gilt Securities Fund - Regular - Growth,Nippon India MF,Debt,Gilt
+20,2023,32.0807,33.6722,-4.726450900149071,Nippon India Gilt Securities Fund - Regular - Growth,Nippon India MF,Debt,Gilt
+20,2024,34.4393,32.0807,7.352083963255174,Nippon India Gilt Securities Fund - Regular - Growth,Nippon India MF,Debt,Gilt
+20,2025,36.9829,34.4393,7.3857482585302225,Nippon India Gilt Securities Fund - Regular - Growth,Nippon India MF,Debt,Gilt
+20,2026,37.8243,36.9829,2.2751055217411276,Nippon India Gilt Securities Fund - Regular - Growth,Nippon India MF,Debt,Gilt
+21,2022,271.5398,,,Kotak Bluechip Fund - Regular - Growth,Kotak Mahindra MF,Equity,Large Cap
+21,2023,430.3643,271.5398,58.49032075592602,Kotak Bluechip Fund - Regular - Growth,Kotak Mahindra MF,Equity,Large Cap
+21,2024,396.6828,430.3643,-7.826276482505645,Kotak Bluechip Fund - Regular - Growth,Kotak Mahindra MF,Equity,Large Cap
+21,2025,431.7027,396.6828,8.82818715608542,Kotak Bluechip Fund - Regular - Growth,Kotak Mahindra MF,Equity,Large Cap
+21,2026,482.127,431.7027,11.68033000488531,Kotak Bluechip Fund - Regular - Growth,Kotak Mahindra MF,Equity,Large Cap
+22,2022,68.7199,,,Kotak Emerging Equity Fund - Regular - Growth,Kotak Mahindra MF,Equity,Mid Cap
+22,2023,67.7764,68.7199,-1.3729647452921157,Kotak Emerging Equity Fund - Regular - Growth,Kotak Mahindra MF,Equity,Mid Cap
+22,2024,64.0626,67.7764,-5.479488435502611,Kotak Emerging Equity Fund - Regular - Growth,Kotak Mahindra MF,Equity,Mid Cap
+22,2025,72.7535,64.0626,13.56626175022555,Kotak Emerging Equity Fund - Regular - Growth,Kotak Mahindra MF,Equity,Mid Cap
+22,2026,82.6457,72.7535,13.596871628169094,Kotak Emerging Equity Fund - Regular - Growth,Kotak Mahindra MF,Equity,Mid Cap
+23,2022,58.4228,,,Kotak Flexicap Fund - Regular - Growth,Kotak Mahindra MF,Equity,Flexi Cap
+23,2023,86.954,58.4228,48.83572851694884,Kotak Flexicap Fund - Regular - Growth,Kotak Mahindra MF,Equity,Flexi Cap
+23,2024,128.629,86.954,47.92763990155715,Kotak Flexicap Fund - Regular - Growth,Kotak Mahindra MF,Equity,Flexi Cap
+23,2025,162.5473,128.629,26.369092506355507,Kotak Flexicap Fund - Regular - Growth,Kotak Mahindra MF,Equity,Flexi Cap
+23,2026,163.2397,162.5473,0.4259683181449203,Kotak Flexicap Fund - Regular - Growth,Kotak Mahindra MF,Equity,Flexi Cap
+24,2022,3417.6992,,,Kotak Liquid Fund - Regular - Growth,Kotak Mahindra MF,Debt,Liquid
+24,2023,3658.7703,3417.6992,7.053607877486701,Kotak Liquid Fund - Regular - Growth,Kotak Mahindra MF,Debt,Liquid
+24,2024,3877.988,3658.7703,5.991567713337997,Kotak Liquid Fund - Regular - Growth,Kotak Mahindra MF,Debt,Liquid
+24,2025,4148.6612,3877.988,6.979732789271131,Kotak Liquid Fund - Regular - Growth,Kotak Mahindra MF,Debt,Liquid
+24,2026,4268.5497,4148.6612,2.8898117783153765,Kotak Liquid Fund - Regular - Growth,Kotak Mahindra MF,Debt,Liquid
+25,2022,46.2415,,,Axis Bluechip Fund - Regular - Growth,Axis Mutual Fund,Equity,Large Cap
+25,2023,52.0636,46.2415,12.59063827946758,Axis Bluechip Fund - Regular - Growth,Axis Mutual Fund,Equity,Large Cap
+25,2024,48.012,52.0636,-7.7820204519088225,Axis Bluechip Fund - Regular - Growth,Axis Mutual Fund,Equity,Large Cap
+25,2025,55.0173,48.012,14.59072731817046,Axis Bluechip Fund - Regular - Growth,Axis Mutual Fund,Equity,Large Cap
+25,2026,50.8387,55.0173,-7.595065552108149,Axis Bluechip Fund - Regular - Growth,Axis Mutual Fund,Equity,Large Cap
+26,2022,36.4631,,,Axis Bluechip Fund - Direct - Growth,Axis Mutual Fund,Equity,Large Cap
+26,2023,42.5718,36.4631,16.753101080270216,Axis Bluechip Fund - Direct - Growth,Axis Mutual Fund,Equity,Large Cap
+26,2024,45.4228,42.5718,6.6969214362559315,Axis Bluechip Fund - Direct - Growth,Axis Mutual Fund,Equity,Large Cap
+26,2025,55.2168,45.4228,21.561858802187437,Axis Bluechip Fund - Direct - Growth,Axis Mutual Fund,Equity,Large Cap
+26,2026,58.4203,55.2168,5.801676301415504,Axis Bluechip Fund - Direct - Growth,Axis Mutual Fund,Equity,Large Cap
+27,2022,74.2374,,,Axis Midcap Fund - Regular - Growth,Axis Mutual Fund,Equity,Mid Cap
+27,2023,105.6805,74.2374,42.35479690829691,Axis Midcap Fund - Regular - Growth,Axis Mutual Fund,Equity,Mid Cap
+27,2024,150.6344,105.6805,42.53755423185923,Axis Midcap Fund - Regular - Growth,Axis Mutual Fund,Equity,Mid Cap
+27,2025,189.4566,150.6344,25.77246631579506,Axis Midcap Fund - Regular - Growth,Axis Mutual Fund,Equity,Mid Cap
+27,2026,203.8581,189.4566,7.601477066515505,Axis Midcap Fund - Regular - Growth,Axis Mutual Fund,Equity,Mid Cap
+28,2022,77.0776,,,Axis Small Cap Fund - Regular - Growth,Axis Mutual Fund,Equity,Small Cap
+28,2023,75.6065,77.0776,-1.9085960123304435,Axis Small Cap Fund - Regular - Growth,Axis Mutual Fund,Equity,Small Cap
+28,2024,78.4001,75.6065,3.6949204102821875,Axis Small Cap Fund - Regular - Growth,Axis Mutual Fund,Equity,Small Cap
+28,2025,62.8107,78.4001,-19.884413412737988,Axis Small Cap Fund - Regular - Growth,Axis Mutual Fund,Equity,Small Cap
+28,2026,56.1319,62.8107,-10.633220136059618,Axis Small Cap Fund - Regular - Growth,Axis Mutual Fund,Equity,Small Cap
+29,2022,340.5945,,,ABSL Frontline Equity Fund - Regular - Growth,Aditya Birla Sun Life MF,Equity,Large Cap
+29,2023,386.905,340.5945,13.59696060858293,ABSL Frontline Equity Fund - Regular - Growth,Aditya Birla Sun Life MF,Equity,Large Cap
+29,2024,471.9516,386.905,21.981261549992894,ABSL Frontline Equity Fund - Regular - Growth,Aditya Birla Sun Life MF,Equity,Large Cap
+29,2025,556.1244,471.9516,17.835049187247186,ABSL Frontline Equity Fund - Regular - Growth,Aditya Birla Sun Life MF,Equity,Large Cap
+29,2026,773.2939,556.1244,39.05052538604672,ABSL Frontline Equity Fund - Regular - Growth,Aditya Birla Sun Life MF,Equity,Large Cap
+30,2022,52.3861,,,ABSL Small Cap Fund - Regular - Growth,Aditya Birla Sun Life MF,Equity,Small Cap
+30,2023,58.094,52.3861,10.895829237144984,ABSL Small Cap Fund - Regular - Growth,Aditya Birla Sun Life MF,Equity,Small Cap
+30,2024,72.3014,58.094,24.455881846662297,ABSL Small Cap Fund - Regular - Growth,Aditya Birla Sun Life MF,Equity,Small Cap
+30,2025,65.1607,72.3014,-9.876295618065479,ABSL Small Cap Fund - Regular - Growth,Aditya Birla Sun Life MF,Equity,Small Cap
+30,2026,53.9836,65.1607,-17.15313064469842,ABSL Small Cap Fund - Regular - Growth,Aditya Birla Sun Life MF,Equity,Small Cap
+31,2022,333.0072,,,ABSL Liquid Fund - Regular - Growth,Aditya Birla Sun Life MF,Debt,Liquid
+31,2023,353.6277,333.0072,6.192208456754078,ABSL Liquid Fund - Regular - Growth,Aditya Birla Sun Life MF,Debt,Liquid
+31,2024,375.2243,353.6277,6.107157329587021,ABSL Liquid Fund - Regular - Growth,Aditya Birla Sun Life MF,Debt,Liquid
+31,2025,398.913,375.2243,6.3132105250113035,ABSL Liquid Fund - Regular - Growth,Aditya Birla Sun Life MF,Debt,Liquid
+31,2026,410.1021,398.913,2.804897308435672,ABSL Liquid Fund - Regular - Growth,Aditya Birla Sun Life MF,Debt,Liquid
+32,2022,101.2476,,,UTI Nifty 50 Index Fund - Regular - Growth,UTI Mutual Fund,Equity,Index
+32,2023,129.7214,101.2476,28.12293822273315,UTI Nifty 50 Index Fund - Regular - Growth,UTI Mutual Fund,Equity,Index
+32,2024,137.693,129.7214,6.145169571096232,UTI Nifty 50 Index Fund - Regular - Growth,UTI Mutual Fund,Equity,Index
+32,2025,174.456,137.693,26.699251232815,UTI Nifty 50 Index Fund - Regular - Growth,UTI Mutual Fund,Equity,Index
+32,2026,187.7797,174.456,7.637283899665248,UTI Nifty 50 Index Fund - Regular - Growth,UTI Mutual Fund,Equity,Index
+33,2022,119.6645,,,UTI Mid Cap Fund - Regular - Growth,UTI Mutual Fund,Equity,Mid Cap
+33,2023,126.5256,119.6645,5.7336135612483075,UTI Mid Cap Fund - Regular - Growth,UTI Mutual Fund,Equity,Mid Cap
+33,2024,165.2077,126.5256,30.57254816416599,UTI Mid Cap Fund - Regular - Growth,UTI Mutual Fund,Equity,Mid Cap
+33,2025,143.0323,165.2077,-13.422739981247844,UTI Mid Cap Fund - Regular - Growth,UTI Mutual Fund,Equity,Mid Cap
+33,2026,125.564,143.0323,-12.212835841974156,UTI Mid Cap Fund - Regular - Growth,UTI Mutual Fund,Equity,Mid Cap
+34,2022,173.116,,,UTI Flexi Cap Fund - Regular - Growth,UTI Mutual Fund,Equity,Flexi Cap
+34,2023,189.0099,173.116,9.181069340788817,UTI Flexi Cap Fund - Regular - Growth,UTI Mutual Fund,Equity,Flexi Cap
+34,2024,277.4018,189.0099,46.76575142360269,UTI Flexi Cap Fund - Regular - Growth,UTI Mutual Fund,Equity,Flexi Cap
+34,2025,387.057,277.4018,39.52937580073383,UTI Flexi Cap Fund - Regular - Growth,UTI Mutual Fund,Equity,Flexi Cap
+34,2026,378.9657,387.057,-2.0904672955146086,UTI Flexi Cap Fund - Regular - Growth,UTI Mutual Fund,Equity,Flexi Cap
+35,2022,95.6965,,,Mirae Asset Large Cap Fund - Regular - Growth,Mirae Asset MF,Equity,Large Cap
+35,2023,92.8839,95.6965,-2.939083456552749,Mirae Asset Large Cap Fund - Regular - Growth,Mirae Asset MF,Equity,Large Cap
+35,2024,164.9367,92.8839,77.57297012722336,Mirae Asset Large Cap Fund - Regular - Growth,Mirae Asset MF,Equity,Large Cap
+35,2025,236.9011,164.9367,43.631526518961515,Mirae Asset Large Cap Fund - Regular - Growth,Mirae Asset MF,Equity,Large Cap
+35,2026,230.2708,236.9011,-2.7987628592691216,Mirae Asset Large Cap Fund - Regular - Growth,Mirae Asset MF,Equity,Large Cap
+36,2022,118.8724,,,Mirae Asset Emerging Bluechip Fund - Regular - Growth,Mirae Asset MF,Equity,Large & Mid Cap
+36,2023,139.165,118.8724,17.070909647655807,Mirae Asset Emerging Bluechip Fund - Regular - Growth,Mirae Asset MF,Equity,Large & Mid Cap
+36,2024,162.035,139.165,16.433729745266422,Mirae Asset Emerging Bluechip Fund - Regular - Growth,Mirae Asset MF,Equity,Large & Mid Cap
+36,2025,188.3409,162.035,16.234702379115618,Mirae Asset Emerging Bluechip Fund - Regular - Growth,Mirae Asset MF,Equity,Large & Mid Cap
+36,2026,205.451,188.3409,9.084643855901708,Mirae Asset Emerging Bluechip Fund - Regular - Growth,Mirae Asset MF,Equity,Large & Mid Cap
+37,2022,41.9677,,,Mirae Asset Tax Saver Fund - Regular - Growth,Mirae Asset MF,Equity,ELSS
+37,2023,49.9419,41.9677,19.000802998496447,Mirae Asset Tax Saver Fund - Regular - Growth,Mirae Asset MF,Equity,ELSS
+37,2024,59.423,49.9419,18.98425970978277,Mirae Asset Tax Saver Fund - Regular - Growth,Mirae Asset MF,Equity,ELSS
+37,2025,70.4232,59.423,18.51168739377007,Mirae Asset Tax Saver Fund - Regular - Growth,Mirae Asset MF,Equity,ELSS
+37,2026,97.7435,70.4232,38.794459780299675,Mirae Asset Tax Saver Fund - Regular - Growth,Mirae Asset MF,Equity,ELSS
+38,2022,363.4752,,,DSP Top 100 Equity Fund - Regular - Growth,DSP Mutual Fund,Equity,Large Cap
+38,2023,384.8018,363.4752,5.867415438522361,DSP Top 100 Equity Fund - Regular - Growth,DSP Mutual Fund,Equity,Large Cap
+38,2024,453.9748,384.8018,17.976267262783075,DSP Top 100 Equity Fund - Regular - Growth,DSP Mutual Fund,Equity,Large Cap
+38,2025,612.4348,453.9748,34.905021159764814,DSP Top 100 Equity Fund - Regular - Growth,DSP Mutual Fund,Equity,Large Cap
+38,2026,606.2349,612.4348,-1.012336333598285,DSP Top 100 Equity Fund - Regular - Growth,DSP Mutual Fund,Equity,Large Cap
+39,2022,91.2601,,,DSP Midcap Fund - Regular - Growth,DSP Mutual Fund,Equity,Mid Cap
+39,2023,136.2917,91.2601,49.34423696664807,DSP Midcap Fund - Regular - Growth,DSP Mutual Fund,Equity,Mid Cap
+39,2024,215.522,136.2917,58.13288703567423,DSP Midcap Fund - Regular - Growth,DSP Mutual Fund,Equity,Mid Cap
+39,2025,222.4643,215.522,3.2211560768738323,DSP Midcap Fund - Regular - Growth,DSP Mutual Fund,Equity,Mid Cap
+39,2026,245.3651,222.4643,10.294146071976495,DSP Midcap Fund - Regular - Growth,DSP Mutual Fund,Equity,Mid Cap
+40,2022,110.7267,,,DSP Small Cap Fund - Regular - Growth,DSP Mutual Fund,Equity,Small Cap
+40,2023,147.2883,110.7267,33.01967818060143,DSP Small Cap Fund - Regular - Growth,DSP Mutual Fund,Equity,Small Cap
+40,2024,126.5805,147.2883,-14.059365204160812,DSP Small Cap Fund - Regular - Growth,DSP Mutual Fund,Equity,Small Cap
+40,2025,251.697,126.5805,98.84342375010368,DSP Small Cap Fund - Regular - Growth,DSP Mutual Fund,Equity,Small Cap
+40,2026,279.7511,251.697,11.14598108042606,DSP Small Cap Fund - Regular - Growth,DSP Mutual Fund,Equity,Small Cap
