@@ -55,31 +55,54 @@ The project uses 10 datasets:
 
 ## Power BI Dashboard
 
-The dashboard contains four analytical pages:
+The interactive Power BI dashboard contains four analytical pages:
 
-- Mutual Fund Overview
-- NAV & AUM Analysis
-- Performance & Risk
-- Investor & Benchmark Analysis
+1. Industry Overview
+2. Fund Performance
+3. Investor Insights
+4. SIP & Market Trends
+
+The dashboard includes KPI cards, performance comparisons,
+risk analysis, investor insights, slicers, and interactive navigation.
 
 ## Project Structure
 
-```text
 Bluestock_MF_Analytics/
 ├── data/
 │   ├── raw/
-│   └── processed/
+│   ├── processed/
+│   └── db/
+├── dashboard/
+│   └── bluestock_mf_dashboard.pbix
 ├── db/
 ├── notebooks/
+│   ├── data_ingestion.ipynb
+│   ├── data_cleaning.ipynb
+│   ├── EDA_Analysis.ipynb
+│   ├── Performance_Analytics.ipynb
+│   └── Advanced_Analytics.ipynb
+├── outputs/
+├── reports/
+├── scripts/
+├── sql/
 ├── check_database.py
+├── data_ingestion.py
+├── live_nav_fetch.py
+├── requirements.txt
 ├── README.md
 └── .gitignore
-```
+
 
 ## Project Status
 
-The project is under development as part of the Bluestock Mutual Fund Analytics Capstone Project.
+The project includes data ingestion, data cleaning, SQLite database
+integration, exploratory data analysis, performance analytics,
+advanced analytics, and an interactive Power BI dashboard.
+
+Final report and presentation documentation are pending.
 
 ## Author
+
+**Navya Sree Kathula**
 
 Developed as part of the Bluestock Mutual Fund Analytics Capstone Project.
