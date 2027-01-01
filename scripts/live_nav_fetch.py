@@ -3,7 +3,19 @@ import requests
 import pandas as pd
 from pathlib import Path
 
-# MFAPI scheme codes
+# ==================================================
+# 1. PROJECT PATH CONFIGURATION
+# ==================================================
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+OUTPUT_DIR = PROJECT_ROOT / "data" / "raw"
+
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+# ==================================================
+# 2. MFAPI SCHEME CODES
+# ==================================================
+
 schemes = {
     "HDFC_Top_100": "125497",
     "SBI_Bluechip": "119551",
@@ -13,11 +25,12 @@ schemes = {
     "Kotak_Bluechip": "120841"
 }
 
-# Output folder
-OUTPUT_DIR = Path(__file__).resolve().parent / "data" / "raw"
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
 all_nav_data = []
+failed_schemes = []
+
+# ==================================================
+# 3. FETCH LATEST NAV DATA
+# ==================================================
 
 for scheme_name, scheme_code in schemes.items():
 
@@ -30,33 +43,52 @@ for scheme_name, scheme_code in schemes.items():
         response.raise_for_status()
 
         result = response.json()
+        records = result.get("data", [])
 
-        for record in result.get("data", []):
-            all_nav_data.append({
-                "scheme_name": scheme_name,
-                "scheme_code": scheme_code,
-                "date": record["date"],
-                "nav": record["nav"]
-            })
+        if not records:
+            raise ValueError("No NAV records returned.")
 
-        print(f"Successfully fetched {len(result.get('data', []))} records.")
+        # Latest NAV record only
+        latest_record = records[0]
+
+        all_nav_data.append({
+            "scheme_name": scheme_name,
+            "amfi_code": scheme_code,
+            "date": latest_record["date"],
+            "nav": float(latest_record["nav"])
+        })
+
+        print(
+            f"Latest NAV: {latest_record['nav']} "
+            f"| Date: {latest_record['date']}"
+        )
 
     except (requests.RequestException, ValueError, KeyError) as error:
-        print(f"Failed to fetch {scheme_name}: {error}")
+        failed_schemes.append(scheme_name)
+        print(f"Failed: {error}")
 
-# Save combined NAV data
-if all_nav_data:
+# ==================================================
+# 4. SAVE LIVE NAV DATA
+# ==================================================
 
-    nav_df = pd.DataFrame(all_nav_data)
+if failed_schemes:
+    raise RuntimeError(
+        f"Some schemes failed: {failed_schemes}. "
+        "No new live NAV file saved."
+    )
 
-    output_file = OUTPUT_DIR / "live_nav_data.csv"
+if len(all_nav_data) != len(schemes):
+    raise RuntimeError("Not all schemes were fetched.")
 
-    nav_df.to_csv(output_file, index=False)
+nav_df = pd.DataFrame(all_nav_data)
 
-    print("\nNAV DATA FETCH SUMMARY")
-    print("Total records:", len(nav_df))
-    print("Schemes fetched:", nav_df["scheme_name"].nunique())
-    print("Saved to:", output_file)
+output_file = OUTPUT_DIR / "live_nav_data.csv"
 
-else:
-    print("\nNo NAV data was fetched.")
+nav_df.to_csv(output_file, index=False)
+
+print("\nLIVE NAV FETCH SUMMARY")
+print("-" * 45)
+print("Schemes fetched:", len(nav_df))
+print("Records fetched:", len(nav_df))
+print("Saved to:", output_file)
+print("\nNAV FETCH COMPLETED SUCCESSFULLY!")
