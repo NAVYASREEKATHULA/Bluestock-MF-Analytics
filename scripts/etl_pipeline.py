@@ -1,27 +1,20 @@
-import pandas as pd
+"""Extract, clean, and load Bluestock mutual fund datasets into SQLite."""
+
+from __future__ import annotations
+
+import logging
 import sqlite3
 from pathlib import Path
 
-# ============================================================
-# 1. PROJECT PATH CONFIGURATION
-# ============================================================
+import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-
-DATA_DIR = PROJECT_ROOT / "data" / "raw"
+RAW_DIR = PROJECT_ROOT / "data" / "raw"
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 DB_DIR = PROJECT_ROOT / "db"
-
-PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
-DB_DIR.mkdir(parents=True, exist_ok=True)
-
 DB_PATH = DB_DIR / "bluestock_mf.db"
 
-# ============================================================
-# 2. DATASET FILE CONFIGURATION
-# ============================================================
-
-files = {
+DATASETS = {
     "fund_master": "01_fund_master.csv",
     "nav_history": "02_nav_history.csv",
     "aum_by_fund_house": "03_aum_by_fund_house.csv",
@@ -31,152 +24,100 @@ files = {
     "scheme_performance": "07_scheme_performance.csv",
     "investor_transactions": "08_investor_transactions.csv",
     "portfolio_holdings": "09_portfolio_holdings.csv",
-    "benchmark_indices": "10_benchmark_indices.csv"
+    "benchmark_indices": "10_benchmark_indices.csv",
 }
 
-data = {}
-errors = []
+LOGGER = logging.getLogger(__name__)
 
-# ============================================================
-# 3. EXTRACT AND TRANSFORM DATA
-# ============================================================
 
-print("=" * 65)
-print("BLUESTOCK MUTUAL FUND ETL PIPELINE")
-print("=" * 65)
+def load_and_clean_datasets() -> tuple[dict[str, pd.DataFrame], list[str]]:
+    """Read source CSV files, remove exact duplicate rows, and save processed CSVs."""
+    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+    loaded: dict[str, pd.DataFrame] = {}
+    errors: list[str] = []
 
-for name, filename in files.items():
+    for table_name, filename in DATASETS.items():
+        source_path = RAW_DIR / filename
+        try:
+            if not source_path.is_file():
+                raise FileNotFoundError(f"Dataset not found: {source_path}")
 
-    file_path = DATA_DIR / filename
+            frame = pd.read_csv(source_path)
+            original_rows = len(frame)
+            duplicate_count = int(frame.duplicated().sum())
+            frame = frame.drop_duplicates().copy()
+            frame.to_csv(PROCESSED_DIR / f"{table_name}.csv", index=False)
+            loaded[table_name] = frame
 
-    try:
-        if not file_path.exists():
-            raise FileNotFoundError(
-                f"Dataset file not found: {file_path}"
+            LOGGER.info(
+                "%s: %s rows loaded; %s duplicates removed; %s missing values",
+                table_name,
+                len(frame),
+                duplicate_count,
+                int(frame.isna().sum().sum()),
             )
+            LOGGER.debug("%s original row count: %s", table_name, original_rows)
+        except (OSError, pd.errors.ParserError, ValueError) as exc:
+            errors.append(f"{table_name}: {exc}")
+            LOGGER.exception("Could not process dataset %s", table_name)
 
-        # Extract CSV
-        df = pd.read_csv(file_path)
+    return loaded, errors
 
-        original_rows = len(df)
 
-        # Remove completely duplicated rows
-        duplicate_count = df.duplicated().sum()
-        df = df.drop_duplicates()
+def load_sqlite_tables(data: dict[str, pd.DataFrame]) -> None:
+    """Replace SQLite tables with the supplied processed DataFrames."""
+    if not data:
+        raise ValueError("No datasets were loaded; database was not updated.")
 
-        # Store cleaned dataset
-        data[name] = df
+    DB_DIR.mkdir(parents=True, exist_ok=True)
+    with sqlite3.connect(DB_PATH) as connection:
+        for table_name, frame in data.items():
+            frame.to_sql(table_name, connection, if_exists="replace", index=False)
+            LOGGER.info("Loaded SQLite table %s (%s rows)", table_name, len(frame))
 
-        # Save processed CSV
-        output_path = PROCESSED_DIR / f"{name}.csv"
-        df.to_csv(output_path, index=False)
 
-        # Display dataset information
-        print(f"\nDATASET: {name.upper()}")
-        print("-" * 65)
-        print(f"Original rows       : {original_rows}")
-        print(f"Cleaned rows        : {len(df)}")
-        print(f"Columns             : {len(df.columns)}")
-        print(f"Duplicates removed  : {duplicate_count}")
-        print(f"Missing values      : {df.isnull().sum().sum()}")
-        print(f"Processed file      : {output_path}")
+def validate_database() -> dict[str, int]:
+    """Return table row counts from the generated SQLite database."""
+    if not DB_PATH.is_file():
+        raise FileNotFoundError(f"Database was not created: {DB_PATH}")
 
-    except Exception as e:
-        error_message = f"{name}: {str(e)}"
-        errors.append(error_message)
-        print(f"\nERROR: {error_message}")
+    with sqlite3.connect(DB_PATH) as connection:
+        table_names = connection.execute(
+            "SELECT name FROM sqlite_master "
+            "WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+        ).fetchall()
+        counts = {
+            name: connection.execute(f'SELECT COUNT(*) FROM "{name}"').fetchone()[0]
+            for (name,) in table_names
+        }
 
-# ============================================================
-# 4. LOAD DATA INTO SQLITE DATABASE
-# ============================================================
+    for name, count in counts.items():
+        LOGGER.info("Validated table %s: %s rows", name, count)
+    return counts
 
-if data:
 
-    try:
-        with sqlite3.connect(DB_PATH) as conn:
+def run_etl() -> dict[str, int]:
+    """Run extraction, cleaning, SQLite loading, and database validation."""
+    LOGGER.info("Starting Bluestock ETL pipeline")
+    data, errors = load_and_clean_datasets()
 
-            for name, df in data.items():
+    if errors:
+        raise RuntimeError("ETL stopped because one or more datasets failed: " + "; ".join(errors))
 
-                df.to_sql(
-                    name,
-                    conn,
-                    if_exists="replace",
-                    index=False
-                )
+    load_sqlite_tables(data)
+    counts = validate_database()
+    LOGGER.info("ETL completed successfully: %s datasets loaded", len(counts))
+    return counts
 
-                print(f"Successfully loaded table: {name}")
 
-    except Exception as e:
-        error_message = f"Database loading error: {str(e)}"
-        errors.append(error_message)
-        print(f"\nERROR: {error_message}")
+def main() -> None:
+    """Command-line entry point for the ETL pipeline."""
+    run_etl()
 
-# ============================================================
-# 5. DATABASE VALIDATION
-# ============================================================
 
-if DB_PATH.exists():
-
-    try:
-        with sqlite3.connect(DB_PATH) as conn:
-
-            cursor = conn.cursor()
-
-            cursor.execute("""
-                SELECT name
-                FROM sqlite_master
-                WHERE type = 'table'
-                ORDER BY name
-            """)
-
-            tables = cursor.fetchall()
-
-            print("\nDATABASE TABLE VALIDATION")
-            print("-" * 65)
-
-            for table in tables:
-                table_name = table[0]
-
-                cursor.execute(
-                    f'SELECT COUNT(*) FROM "{table_name}"'
-                )
-
-                row_count = cursor.fetchone()[0]
-
-                print(
-                    f"{table_name:<30} {row_count:>10} rows"
-                )
-
-    except Exception as e:
-        error_message = f"Database validation error: {str(e)}"
-        errors.append(error_message)
-        print(f"\nERROR: {error_message}")
-
-# ============================================================
-# 6. FINAL ETL SUMMARY
-# ============================================================
-
-print("\n" + "=" * 65)
-print("ETL PIPELINE SUMMARY")
-print("=" * 65)
-
-print(f"Total datasets       : {len(files)}")
-print(f"Successfully loaded  : {len(data)}")
-print(f"Failed datasets      : {len(errors)}")
-print(f"Processed directory  : {PROCESSED_DIR}")
-print(f"Database location    : {DB_PATH}")
-
-if errors:
-
-    print("\nERROR DETAILS:")
-
-    for error in errors:
-        print("-", error)
-
-    raise RuntimeError(
-        "ETL pipeline completed with errors. "
-        "Please check the error details."
+if __name__ == "__main__":
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
     )
-
-print("\nETL PIPELINE COMPLETED SUCCESSFULLY!")
-print("=" * 65)
+    main()

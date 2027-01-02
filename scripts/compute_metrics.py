@@ -1,280 +1,214 @@
+"""Generate mutual fund risk, Sharpe ratio, and sector concentration reports."""
 
+from __future__ import annotations
+
+import logging
 from pathlib import Path
 
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-
-
-# ==================================================
-# 1. PROJECT CONFIGURATION
-# ==================================================
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-
-DATA_DIR = PROJECT_ROOT / "data" / "processed"
+PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 OUTPUT_DIR = PROJECT_ROOT / "outputs"
-
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
 RISK_FREE_RATE = 0.065
 TRADING_DAYS = 252
+LOGGER = logging.getLogger(__name__)
 
 
-# ==================================================
-# 2. LOAD DATA
-# ==================================================
-
-nav = pd.read_csv(DATA_DIR / "nav_history_sorted.csv")
-fund_master = pd.read_csv(DATA_DIR / "fund_master.csv")
-holdings = pd.read_csv(DATA_DIR / "portfolio_holdings.csv")
-
-# Standardize AMFI codes for reliable merging
-for df in [nav, fund_master, holdings]:
-    df["amfi_code"] = df["amfi_code"].astype(str).str.strip()
-
-nav["date"] = pd.to_datetime(nav["date"])
-nav["nav"] = pd.to_numeric(nav["nav"], errors="coerce")
-
-nav = nav.dropna(subset=["date", "nav"])
-nav = nav.sort_values(["amfi_code", "date"])
-
-print("Datasets loaded successfully.")
-print(f"NAV records: {len(nav)}")
-print(f"Funds: {nav['amfi_code'].nunique()}")
-
-
-# ==================================================
-# 3. CALCULATE DAILY RETURNS
-# ==================================================
-
-nav["daily_return"] = (
-    nav.groupby("amfi_code")["nav"].pct_change()
-)
-
-nav = nav.dropna(subset=["daily_return"])
-
-
-# ==================================================
-# 4. VALUE AT RISK AND CONDITIONAL VAR
-# ==================================================
-
-var_results = []
-
-for code, group in nav.groupby("amfi_code"):
-
-    returns = group["daily_return"] * 100
-
-    var_95 = np.percentile(returns, 5)
-    cvar_95 = returns[returns <= var_95].mean()
-
-    var_results.append({
-        "amfi_code": code,
-        "VaR_95_pct": var_95,
-        "CVaR_95_pct": cvar_95,
-        "observations": len(returns)
-    })
-
-var_report = pd.DataFrame(var_results)
-
-var_report = var_report.merge(
-    fund_master[["amfi_code", "scheme_name", "category"]],
-    on="amfi_code",
-    how="left"
-)
-
-var_report.to_csv(
-    OUTPUT_DIR / "var_cvar_report.csv",
-    index=False
-)
-
-print("VaR and CVaR report saved.")
-
-
-# ==================================================
-# 5. HISTORICAL SHARPE RATIO
-# ==================================================
-
-daily_rf = (1 + RISK_FREE_RATE) ** (1 / TRADING_DAYS) - 1
-
-sharpe_results = []
-
-for code, group in nav.groupby("amfi_code"):
-
-    returns = group["daily_return"]
-    excess_returns = returns - daily_rf
-
-    volatility = returns.std()
-
-    if volatility == 0 or pd.isna(volatility):
-        sharpe = np.nan
-    else:
-        sharpe = (
-            excess_returns.mean() / volatility
-        ) * np.sqrt(TRADING_DAYS)
-
-    sharpe_results.append({
-        "amfi_code": code,
-        "Sharpe_Ratio": sharpe
-    })
-
-sharpe_report = pd.DataFrame(sharpe_results)
-
-sharpe_report = sharpe_report.merge(
-    fund_master[
-        ["amfi_code", "scheme_name", "fund_house", "risk_category"]
-    ],
-    on="amfi_code",
-    how="left"
-)
-
-sharpe_report.to_csv(
-    OUTPUT_DIR / "fund_sharpe_report.csv",
-    index=False
-)
-
-print("Historical Sharpe report saved.")
-
-
-# ==================================================
-# 6. ROLLING 90-DAY SHARPE RATIO
-# ==================================================
-
-selected_funds = [
-    "Mirae Asset Large Cap",
-    "ICICI Pru Midcap",
-    "Kotak Flexicap",
-    "HDFC Mid-Cap Opportunities",
-    "ICICI Pru Bluechip"
-]
-
-plt.figure(figsize=(14, 7))
-
-for fund_name in selected_funds:
-
-    fund_codes = fund_master.loc[
-        fund_master["scheme_name"].str.contains(
-            fund_name, case=False, na=False
-        ),
-        "amfi_code"
+def _read_nav_file() -> pd.DataFrame:
+    """Read the sorted NAV file, falling back to the processed NAV history file."""
+    candidates = [
+        PROCESSED_DIR / "nav_history_sorted.csv",
+        PROCESSED_DIR / "nav_history.csv",
     ]
-
-    if fund_codes.empty:
-        print(f"Fund not found: {fund_name}")
-        continue
-
-    code = fund_codes.iloc[0]
-
-    fund_data = nav[
-        nav["amfi_code"] == code
-    ].copy()
-
-    returns = fund_data["daily_return"]
-
-    rolling_mean = returns.rolling(90).mean()
-    rolling_std = returns.rolling(90).std()
-
-    rolling_sharpe = (
-        rolling_mean / rolling_std
-    ) * np.sqrt(TRADING_DAYS)
-
-    plt.plot(
-        fund_data["date"],
-        rolling_sharpe,
-        label=fund_name
+    for path in candidates:
+        if path.is_file():
+            LOGGER.info("Using NAV input: %s", path)
+            frame = pd.read_csv(path)
+            frame["date"] = pd.to_datetime(frame["date"], dayfirst=True, errors="coerce")
+            frame["nav"] = pd.to_numeric(frame["nav"], errors="coerce")
+            frame["amfi_code"] = frame["amfi_code"].astype(str).str.strip()
+            return frame
+    raise FileNotFoundError(
+        "NAV input not found. Expected data/processed/nav_history_sorted.csv "
+        "or data/processed/nav_history.csv."
     )
 
-plt.title("90-Day Rolling Sharpe Ratio")
-plt.xlabel("Date")
-plt.ylabel("Rolling Sharpe Ratio")
-plt.legend()
-plt.grid(alpha=0.3)
-plt.tight_layout()
 
-plt.savefig(
-    OUTPUT_DIR / "rolling_sharpe_chart.png",
-    dpi=300
-)
+def calculate_metrics() -> dict[str, Path]:
+    """Calculate VaR/CVaR, annualized Sharpe ratios, rolling Sharpe, and sector HHI."""
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    nav = _read_nav_file()
+    fund_master_path = PROCESSED_DIR / "fund_master.csv"
+    holdings_path = PROCESSED_DIR / "portfolio_holdings.csv"
 
-plt.close()
+    for required in (fund_master_path, holdings_path):
+        if not required.is_file():
+            raise FileNotFoundError(f"Required processed dataset not found: {required}")
 
-print("Rolling Sharpe chart saved.")
+    fund_master = pd.read_csv(fund_master_path)
+    holdings = pd.read_csv(holdings_path)
+    for frame in (fund_master, holdings):
+        frame["amfi_code"] = frame["amfi_code"].astype(str).str.strip()
 
+    nav = nav.dropna(subset=["date", "nav"])
+    nav = nav[nav["nav"] > 0].sort_values(["amfi_code", "date"])
+    nav["daily_return"] = nav.groupby("amfi_code")["nav"].pct_change()
+    returns_data = nav.dropna(subset=["daily_return"]).copy()
+    if returns_data.empty:
+        raise ValueError("No valid daily NAV returns are available for analytics.")
 
-# ==================================================
-# 7. SECTOR CONCENTRATION - HHI
-# ==================================================
-
-holdings["weight_pct"] = pd.to_numeric(
-    holdings["weight_pct"],
-    errors="coerce"
-)
-
-holdings = holdings.dropna(
-    subset=["amfi_code", "sector", "weight_pct"]
-)
-
-sector_weights = (
-    holdings.groupby(["amfi_code", "sector"])["weight_pct"]
-    .sum()
-    .reset_index()
-)
-
-hhi = (
-    sector_weights.assign(
-        squared_weight=lambda x: x["weight_pct"] ** 2
+    LOGGER.info(
+        "Loaded %s NAV observations across %s funds",
+        len(nav),
+        nav["amfi_code"].nunique(),
     )
-    .groupby("amfi_code")["squared_weight"]
-    .sum()
-    .reset_index(name="HHI")
-)
 
-hhi = hhi.merge(
-    fund_master[["amfi_code", "scheme_name"]],
-    on="amfi_code",
-    how="left"
-)
+    # Historical 5th percentile loss threshold and mean of observations in the tail.
+    var_rows: list[dict[str, float | int | str]] = []
+    for code, group in returns_data.groupby("amfi_code"):
+        returns_pct = group["daily_return"] * 100
+        var_95 = float(np.percentile(returns_pct, 5))
+        cvar_95 = float(returns_pct[returns_pct <= var_95].mean())
+        var_rows.append(
+            {
+                "amfi_code": code,
+                "VaR_95_pct": var_95,
+                "CVaR_95_pct": cvar_95,
+                "observations": len(returns_pct),
+            }
+        )
 
-hhi = hhi.sort_values("HHI", ascending=False)
+    var_report = pd.DataFrame(var_rows).merge(
+        fund_master[["amfi_code", "scheme_name", "category"]],
+        on="amfi_code",
+        how="left",
+    )
+    var_path = OUTPUT_DIR / "var_cvar_report.csv"
+    var_report.to_csv(var_path, index=False)
 
-hhi.to_csv(
-    OUTPUT_DIR / "sector_hhi_report.csv",
-    index=False
-)
+    daily_rf = (1 + RISK_FREE_RATE) ** (1 / TRADING_DAYS) - 1
+    sharpe_rows: list[dict[str, float | str]] = []
+    for code, group in returns_data.groupby("amfi_code"):
+        daily_returns = group["daily_return"]
+        volatility = daily_returns.std()
+        sharpe = (
+            (daily_returns.mean() - daily_rf) / volatility * np.sqrt(TRADING_DAYS)
+            if pd.notna(volatility) and volatility != 0
+            else np.nan
+        )
+        sharpe_rows.append({"amfi_code": code, "sharpe_ratio": sharpe})
 
-plt.figure(figsize=(13, 7))
+    sharpe_report = pd.DataFrame(sharpe_rows).merge(
+        fund_master[["amfi_code", "scheme_name", "fund_house", "risk_category"]],
+        on="amfi_code",
+        how="left",
+    )
+    # Preserve a title-case alias for compatibility with earlier report consumers.
+    sharpe_report["Sharpe_Ratio"] = sharpe_report["sharpe_ratio"]
+    if "risk_grade" not in sharpe_report.columns:
+        # Only reuse risk_category when its values are already the requested
+        # recommendation grades; do not guess a mapping from fund categories.
+        valid_grades = {"Low", "Moderate", "High"}
+        observed_grades = set(
+            sharpe_report["risk_category"].dropna().astype(str).str.strip().str.title()
+        )
+        if observed_grades and observed_grades.issubset(valid_grades):
+            sharpe_report["risk_grade"] = (
+                sharpe_report["risk_category"].astype(str).str.strip().str.title()
+            )
+    sharpe_path = OUTPUT_DIR / "fund_sharpe_report.csv"
+    sharpe_report.to_csv(sharpe_path, index=False)
 
-plt.barh(
-    hhi["scheme_name"],
-    hhi["HHI"]
-)
+    selected_funds = [
+        "Mirae Asset Large Cap",
+        "ICICI Pru Midcap",
+        "Kotak Flexicap",
+        "HDFC Mid-Cap Opportunities",
+        "ICICI Pru Bluechip",
+    ]
+    fig, axis = plt.subplots(figsize=(14, 7))
+    for fund_name in selected_funds:
+        matches = fund_master.loc[
+            fund_master["scheme_name"].astype(str).str.contains(
+                fund_name, case=False, na=False
+            ),
+            "amfi_code",
+        ]
+        if matches.empty:
+            LOGGER.warning("Rolling Sharpe fund not found: %s", fund_name)
+            continue
+        code = matches.iloc[0]
+        fund_data = returns_data[returns_data["amfi_code"] == code]
+        rolling_std = fund_data["daily_return"].rolling(90).std()
+        rolling_sharpe = (
+            fund_data["daily_return"].rolling(90).mean()
+            / rolling_std
+            * np.sqrt(TRADING_DAYS)
+        )
+        axis.plot(fund_data["date"], rolling_sharpe, label=fund_name)
 
-plt.title("Sector Concentration - HHI")
-plt.xlabel("Herfindahl-Hirschman Index")
-plt.ylabel("Mutual Fund")
-plt.gca().invert_yaxis()
-plt.tight_layout()
+    axis.set_title("90-Day Rolling Sharpe Ratio")
+    axis.set_xlabel("Date")
+    axis.set_ylabel("Rolling Sharpe Ratio")
+    if axis.lines:
+        axis.legend()
+    axis.grid(alpha=0.3)
+    fig.tight_layout()
+    rolling_path = OUTPUT_DIR / "rolling_sharpe_chart.png"
+    fig.savefig(rolling_path, dpi=300)
+    plt.close(fig)
 
-plt.savefig(
-    OUTPUT_DIR / "sector_hhi_comparison.png",
-    dpi=300
-)
+    holdings["weight_pct"] = pd.to_numeric(holdings["weight_pct"], errors="coerce")
+    holdings = holdings.dropna(subset=["amfi_code", "sector", "weight_pct"])
+    sector_weights = (
+        holdings.groupby(["amfi_code", "sector"], as_index=False)["weight_pct"].sum()
+    )
+    hhi = (
+        sector_weights.assign(squared_weight=sector_weights["weight_pct"] ** 2)
+        .groupby("amfi_code", as_index=False)["squared_weight"]
+        .sum()
+        .rename(columns={"squared_weight": "HHI"})
+        .merge(fund_master[["amfi_code", "scheme_name"]], on="amfi_code", how="left")
+        .sort_values("HHI", ascending=False)
+    )
+    hhi_path = OUTPUT_DIR / "sector_hhi_report.csv"
+    hhi.to_csv(hhi_path, index=False)
 
-plt.close()
+    fig, axis = plt.subplots(figsize=(13, 7))
+    axis.barh(hhi["scheme_name"], hhi["HHI"])
+    axis.set_title("Sector Concentration - HHI")
+    axis.set_xlabel("Herfindahl-Hirschman Index")
+    axis.set_ylabel("Mutual Fund")
+    axis.invert_yaxis()
+    fig.tight_layout()
+    hhi_chart_path = OUTPUT_DIR / "sector_hhi_comparison.png"
+    fig.savefig(hhi_chart_path, dpi=300)
+    plt.close(fig)
 
-print("Sector HHI report and chart saved.")
+    outputs = {
+        "var_cvar": var_path,
+        "sharpe": sharpe_path,
+        "rolling_sharpe_chart": rolling_path,
+        "sector_hhi": hhi_path,
+        "sector_hhi_chart": hhi_chart_path,
+    }
+    LOGGER.info("Advanced metrics completed; generated %s output files", len(outputs))
+    return outputs
 
 
-# ==================================================
-# 8. COMPLETION SUMMARY
-# ==================================================
+def main() -> None:
+    """Command-line entry point for advanced metrics generation."""
+    calculate_metrics()
 
-print("\n===================================")
-print("COMPUTE METRICS COMPLETED")
-print("===================================")
 
-print("1. outputs/var_cvar_report.csv")
-print("2. outputs/fund_sharpe_report.csv")
-print("3. outputs/rolling_sharpe_chart.png")
-print("4. outputs/sector_hhi_report.csv")
-print("5. outputs/sector_hhi_comparison.png")
+if __name__ == "__main__":
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+    )
+    main()
